@@ -68,9 +68,6 @@ public class PlayerAttack : MonoBehaviour
         if (Keyboard.current == null)
             return;
 
-        if (!Keyboard.current.eKey.wasPressedThisFrame)
-            return;
-
         if (Time.time < nextAttackTime)
             return;
 
@@ -78,17 +75,21 @@ public class PlayerAttack : MonoBehaviour
         attackDirection = playerMovement.IsFacingRight ? 1 : -1;
 
         // Determine attack direction
-        if (Keyboard.current.upArrowKey.isPressed)
+        if (Keyboard.current.wKey.isPressed)
         {
             AttackUp();
         }
-        else if (Keyboard.current.downArrowKey.isPressed)
+        else if (Keyboard.current.sKey.isPressed)
         {
             AttackDown();
         }
-        else
+        else if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             AttackHorizontal();
+        }
+        else
+        {
+            return;
         }
 
         nextAttackTime = Time.time + 1f / attackRate;

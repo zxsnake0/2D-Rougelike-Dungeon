@@ -78,7 +78,7 @@ public class PlayerMovement : MonoBehaviour
             animator.SetBool("Run", false);
         }
 
-        bool jumpPressed = Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.wKey.wasPressedThisFrame;
+        bool jumpPressed = Keyboard.current.spaceKey.wasPressedThisFrame;
 
         if (jumpPressed)
         {
@@ -98,7 +98,7 @@ public class PlayerMovement : MonoBehaviour
             jumpsRemaining = maxJumps;
         }
 
-        if ((Keyboard.current.spaceKey.wasReleasedThisFrame || Keyboard.current.wKey.wasReleasedThisFrame) && rb.linearVelocity.y > 0f)
+        if ((Keyboard.current.spaceKey.wasReleasedThisFrame) && rb.linearVelocity.y > 0f)
         {
             rb.linearVelocity = new Vector2(
                 rb.linearVelocity.x,
