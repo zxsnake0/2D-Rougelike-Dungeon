@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class MainMenuController : MonoBehaviour
 {
@@ -7,12 +8,31 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private GameObject mainMenuPanel;
     [SerializeField] private GameObject optionsPanel;
 
+    [Header("UI Text")]
+    [SerializeField] private TextMeshProUGUI highScoreText;
+
     [Header("Scene Settings")]
     [SerializeField] private string firstLevelSceneName = "Dungeon";
 
+    private const string HighScoreKey = "HighScore";
+
+    private void Start()
+    {
+        UpdateHighScoreUI();
+    }
+
+    public void UpdateHighScoreUI()
+    {
+        int savedHighScore = PlayerPrefs.GetInt(HighScoreKey, 0);
+
+        if (highScoreText != null)
+        {
+            highScoreText.text = "High Score: " + savedHighScore;
+        }
+    }
+
     public void StartRun()
     {
-        // Reset any static run data or persistent managers here before loading
         SceneManager.LoadScene(firstLevelSceneName);
     }
 

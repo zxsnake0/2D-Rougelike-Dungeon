@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class RoomManager : MonoBehaviour
 {
@@ -12,21 +13,29 @@ public class RoomManager : MonoBehaviour
     private GameObject currentRoom;
     private RoomController currentRoomController;
 
+    private int playerScore = 0;
+
+    [Header("UI")]
+    [SerializeField] private TextMeshProUGUI scoreText;
+
     private bool canTransition;
     private int previousRoomIndex = -1;
 
+    private const string HighScoreKey = "HighScore";
+
     void Start()
-{
-    playerMovement = player.GetComponent<PlayerMovement>();
-
-    if (playerMovement == null)
     {
-        Debug.LogError("PlayerMovement component not found!");
-        return;
-    }
+        playerMovement = player.GetComponent<PlayerMovement>();
+        UpdateScoreUI();
 
-    SpawnNextRoom();
-}
+        if (playerMovement == null)
+        {
+            Debug.LogError("PlayerMovement component not found!");
+            return;
+        }
+
+        SpawnNextRoom();
+    }
 
     public void SpawnNextRoom()
     {
@@ -66,8 +75,7 @@ public class RoomManager : MonoBehaviour
             Quaternion.identity
         );
 
-        currentRoomController =
-            currentRoom.GetComponent<RoomController>();
+        currentRoomController = currentRoom.GetComponent<RoomController>();
 
         if (currentRoomController == null)
         {
@@ -93,6 +101,27 @@ public class RoomManager : MonoBehaviour
         canTransition = true;
 
         Debug.Log("Room completed! Exit unlocked.");
+        
+        AddScore(100);
+    }
+
+    public void AddScore(int points)
+    {
+        playerScore += points;
+        UpdateScoreUI();
+        CheckForNewHighScore();
+    }
+
+    private void CheckForNewHighScore()
+    {
+        int currentHighScore = PlayerPrefs.GetInt(HighScoreKey, 0);
+
+        if (playerScore > currentHighScore)
+        {
+            PlayerPrefs.SetInt(HighScoreKey, playerScore);
+            PlayerPrefs.Save();
+            Debug.Log("New High Score saved: " + playerScore);
+        }
     }
 
     public void TransitionToNextRoom()
@@ -101,5 +130,13 @@ public class RoomManager : MonoBehaviour
             return;
 
         SpawnNextRoom();
+    }
+
+    private void UpdateScoreUI()
+    {
+        if (scoreText != null)
+        {
+            scoreText.text = "Score: " + playerScore;
+        }
     }
 }
