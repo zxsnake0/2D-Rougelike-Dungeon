@@ -117,7 +117,7 @@ public class PlayerMovement : MonoBehaviour
             airDashAvailable = true;
         }
 
-        if (Keyboard.current.leftShiftKey.wasPressedThisFrame || Keyboard.current.rightShiftKey.wasPressedThisFrame)
+        if (Keyboard.current.leftShiftKey.wasPressedThisFrame || Keyboard.current.rightShiftKey.wasPressedThisFrame || Mouse.current.rightButton.wasPressedThisFrame)
         {
             bool canGroundDash = IsGrounded();
             bool canAirDash = !IsGrounded() && airDashAvailable;

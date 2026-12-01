@@ -83,7 +83,7 @@ public class PlayerAttack : MonoBehaviour
         {
             AttackDown();
         }
-        else if (Mouse.current.leftButton.wasPressedThisFrame)
+        else if (Mouse.current.leftButton.wasPressedThisFrame || Keyboard.current.enterKey.wasPressedThisFrame)
         {
             AttackHorizontal();
         }
