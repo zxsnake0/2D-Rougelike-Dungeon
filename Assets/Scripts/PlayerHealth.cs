@@ -1,18 +1,27 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class PlayerHealth : MonoBehaviour
 {
     public int currentHealth = 5;
+    public int maxHealth = 5;
     public float knockback = 6f;
 
     [SerializeField] public Animator animator;  
+    [SerializeField] private TextMeshProUGUI healthText;
 
 
      private void Awake()
     {
         if (animator == null)
             animator = GetComponent<Animator>();
+    }
+
+    private void Start()
+    {
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        UpdateHealthUI();
     }
 
 
@@ -30,13 +39,28 @@ public class PlayerHealth : MonoBehaviour
 
         playerRb.AddForce(transform.position * knockback, ForceMode2D.Impulse);
 
-        currentHealth -= amount;
+        currentHealth = Mathf.Clamp(currentHealth - amount, 0, maxHealth);
+        UpdateHealthUI();
         
         if (currentHealth <= 0)
         {
             Debug.Log("Player has died!");
             
             SceneManager.LoadScene("MainMenu");
+        }
+    }
+
+    public void Heal(int amount)
+    {
+        currentHealth = Mathf.Clamp(currentHealth + amount, 0, maxHealth);
+        UpdateHealthUI();
+    }
+
+    private void UpdateHealthUI()
+    {
+        if (healthText != null)
+        {
+            healthText.text = currentHealth + " / " + maxHealth;
         }
     }
 }
